@@ -44,19 +44,26 @@
                             <th>Course</th>
                             <th>Age</th>
                             <th>Actions</th>
+                            <th>Date</th>
                         </tr>
                         </thead>
                         <tbody>
+                        {% for student in students %}
                         <tr>
-                            <td>1</td>
-                            <td>John Doe</td>
-                            <td>Computer Science</td>
-                            <td>21</td>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.course }}</td>
+                            <td>{{ student.age }}</td>
+                            <td>{{ student.email }}</td>
+                            <td>{{ student.date }}</td>
                             <td>
-                                <a href="#" class="btn btn-sm btn-warning">Edit</a>
-                                <a href="#" class="btn btn-sm btn-danger">Delete</a>
-                            </td>
+                                <a href="{% url 'update_record' student.id %}" class="btn btn-success">Update</a>
+
+
                         </tr>
+                        {% endfor %}
+
+
                         <!-- Add more rows dynamically -->
                         </tbody>
                     </table>

@@ -22,5 +22,6 @@ from Admin import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.index, name='index'),
-    path('addrecord/',views.add_record, name='add_record')
+    path('addrecord/',views.add_record, name='add_record'),
+    path('updaterecord/<int:id>/',views.update_record, name='update_record'),
 ]
